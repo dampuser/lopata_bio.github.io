@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>lopata · bio</title>
+
+  <meta name="description" content="lopata — создаю стороннее ПО для Rust (devblog).">
+  <meta name="theme-color" content="#0a0a0a">
+  <meta name="robots" content="index, follow">
+  <meta property="og:title" content="lopata · bio">
+  <meta property="og:description" content="lopata — создаю стороннее ПО для Rust (devblog).">
+  <meta property="og:image" content="assets/preview.svg">
+  <meta property="og:url" content="https://YOUR_LOGIN.github.io">
+  <meta property="og:type" content="profile">
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Фон -->
+  <div class="bg" aria-hidden="true">
+    <div class="orb orb-a"></div>
+    <div class="orb orb-b"></div>
+    <div class="grid"></div>
+    <div id="snow"></div>
+  </div>
+
+  <!-- Экран входа -->
+  <div class="gate" id="gate" hidden role="button" tabindex="0" aria-label="Войти и включить музыку">
+    <div class="gate-inner">
+      <div class="gate-text">click to enter...</div>
+      <div class="gate-hint">нажми в любом месте</div>
+    </div>
+  </div>
+
+  <!-- Кнопка звука -->
+  <button class="sound-btn glass" id="sound-btn" type="button" aria-label="Включить звук" title="Звук">
+    <svg class="ico-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+      <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+      <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+    </svg>
+    <svg class="ico-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+         stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M11 5 6 9H2v6h4l5 4V5Z"/>
+      <line x1="22" x2="16" y1="9" y2="15"/>
+      <line x1="16" x2="22" y1="9" y2="15"/>
+    </svg>
+  </button>
+
+  <main class="wrap">
+
+    <div class="topline">
+      <span class="live-dot"></span>
+      <span data-bio="topline">Rust · devblog</span>
+    </div>
+
+    <section class="profile">
+
+      <div class="avatar-wrap">
+        <span class="avatar-ring"></span>
+        <img id="avatar" class="avatar" src="assets/avatar-profile.webp" alt="Аватар lopata" draggable="false">
+      </div>
+
+      <h1 class="glitch" id="nickname" data-text="lopata">lopata</h1>
+
+      <p class="bio" id="bio">Создаю стороннее ПО для Rust · devblog</p>
+
+      <div class="chips" id="chips"></div>
+
+      <div class="presence glass" id="presence"></div>
+
+      <div class="links" id="links"></div>
+
+    </section>
+
+    <div class="player glass" id="player">
+      <img class="track-cover" id="p-cover" src="assets/avatar-profile.webp" alt="" draggable="false">
+      <div class="track-main">
+        <div class="track-title" id="p-title">duvet</div>
+        <div class="track-line">
+          <span class="track-time" id="p-cur">0:00</span>
+          <input class="track-seek" id="p-seek" type="range" min="0" max="1000" value="0" step="1" aria-label="Перемотка трека">
+          <span class="track-time" id="p-dur">0:00</span>
+        </div>
+      </div>
+      <div class="track-controls">
+        <button class="track-btn" id="p-play" type="button" aria-label="Играть">
+          <svg class="ico-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v13.72a1 1 0 0 0 1.53.85l10.78-6.86a1 1 0 0 0 0-1.7L9.53 4.29A1 1 0 0 0 8 5.14Z"/>
+          </svg>
+          <svg class="ico-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="4" width="4" height="16" rx="1"/>
+            <rect x="14" y="4" width="4" height="16" rx="1"/>
+          </svg>
+        </button>
+        <button class="track-btn" id="p-next" type="button" aria-label="Следующий трек">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M5 5.14v13.72a1 1 0 0 0 1.53.85l9-5.72V19a1 1 0 0 0 2 0V5a1 1 0 0 0-2 0v5.01l-9-5.72A1 1 0 0 0 5 5.14Z"/>
+          </svg>
+        </button>
+      </div>
+      <audio id="p-audio" preload="metadata"></audio>
+    </div>
+
+    <footer class="foot">
+      <span id="footer">© 2026 lopata</span>
+      <span class="views" title="Просмотры">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2.06 12.35a1 1 0 0 1 0-.7C3.66 7.9 7.5 5 12 5s8.34 2.9 9.94 6.65a1 1 0 0 1 0 .7C20.34 16.1 16.5 19 12 19s-8.34-2.9-9.94-6.65Z"/>
+          <circle cx="12" cy="12" r="3"/>
+        </svg>
+        <span id="views">2</span>
+      </span>
+    </footer>
+
+  </main>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
