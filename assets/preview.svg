@@ -1,32 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <radialGradient id="bg" cx="70%" cy="30%" r="90%">
-      <stop offset="0" stop-color="#2e2e36"/>
-      <stop offset="0.45" stop-color="#15151b"/>
-      <stop offset="1" stop-color="#08080b"/>
-    </radialGradient>
-    <radialGradient id="glow" cx="50%" cy="45%" r="45%">
-      <stop offset="0" stop-color="#a855f7" stop-opacity=".35"/>
-      <stop offset="1" stop-color="#a855f7" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
+  <rect width="1200" height="630" fill="#121210"/>
+  <rect x="290" y="60" width="620" height="510" rx="18" fill="#1a1a17" stroke="#2c2c27" stroke-width="2"/>
 
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <rect width="1200" height="630" fill="url(#glow)"/>
+  <rect x="344" y="108" width="80" height="80" rx="10" fill="#24241f" stroke="#2c2c27" stroke-width="2"/>
+  <text x="384" y="160" text-anchor="middle" fill="#d8c27a" font-family="monospace" font-weight="bold" font-size="38">l</text>
 
-  <g fill="#c084fc" opacity=".5">
-    <text x="180" y="150" font-size="26">❅</text>
-    <text x="980" y="120" font-size="30">✦</text>
-    <text x="1050" y="420" font-size="24">❆</text>
-    <text x="150" y="470" font-size="22">✧</text>
-  </g>
+  <text x="446" y="149" fill="#eceae3" font-family="sans-serif" font-weight="600" font-size="40">lopata</text>
+  <text x="344" y="252" fill="#9b988e" font-family="monospace" font-size="16" letter-spacing="2">ЯЗЫКИ</text>
 
-  <circle cx="600" cy="210" r="70" fill="none" stroke="#a855f7" stroke-opacity=".5" stroke-width="2"/>
-  <circle cx="600" cy="210" r="70" fill="#1a1224"/>
-  <text x="600" y="222" text-anchor="middle" fill="#e83fd0" font-family="monospace" font-size="34">l</text>
+  <rect x="344" y="270" width="512" height="80" rx="10" fill="#1f1f1b" stroke="#2c2c27" stroke-width="2"/>
+  <rect x="344" y="270" width="3" height="80" fill="#d8c27a" opacity=".6"/>
+  <text x="368" y="302" fill="#eceae3" font-family="sans-serif" font-weight="600" font-size="22">C++</text>
+  <text x="832" y="302" text-anchor="end" fill="#d8c27a" font-family="monospace" font-size="20">60%</text>
+  <rect x="368" y="318" width="464" height="6" rx="3" fill="#2e2e28"/>
+  <rect x="368" y="318" width="278" height="6" rx="3" fill="#d8c27a"/>
+  <text x="368" y="342" fill="#9b988e" font-family="monospace" font-size="13">знаю</text>
 
-  <text x="600" y="370" text-anchor="middle" fill="#e83fd0" font-family="monospace" font-weight="bold" font-size="84">lopata</text>
-  <text x="600" y="430" text-anchor="middle" fill="#c084fc" font-family="monospace" font-size="28">Создаю стороннее ПО для Rust · devblog</text>
-  <text x="600" y="500" text-anchor="middle" fill="#a1a1aa" font-family="monospace" font-size="22">14 лет · third-party software</text>
-  <text x="600" y="575" text-anchor="middle" fill="#7c3aed" font-family="monospace" font-size="20">YOUR_LOGIN.github.io</text>
+  <rect x="344" y="364" width="512" height="80" rx="10" fill="#1f1f1b" stroke="#2c2c27" stroke-width="2"/>
+  <rect x="344" y="364" width="3" height="80" fill="#d8c27a" opacity=".6"/>
+  <text x="368" y="396" fill="#eceae3" font-family="sans-serif" font-weight="600" font-size="22">C#</text>
+  <text x="832" y="396" text-anchor="end" fill="#d8c27a" font-family="monospace" font-size="20">40%</text>
+  <rect x="368" y="412" width="464" height="6" rx="3" fill="#2e2e28"/>
+  <rect x="368" y="412" width="186" height="6" rx="3" fill="#d8c27a"/>
+  <text x="368" y="436" fill="#9b988e" font-family="monospace" font-size="13">ещё учу</text>
+
+  <rect x="344" y="476" width="248" height="46" rx="9" fill="#d8c27a"/>
+  <text x="468" y="506" text-anchor="middle" fill="#1a1a17" font-family="sans-serif" font-weight="600" font-size="19">Discord ↗</text>
+  <rect x="608" y="476" width="248" height="46" rx="9" fill="none" stroke="#2c2c27" stroke-width="2"/>
+  <text x="732" y="506" text-anchor="middle" fill="#eceae3" font-family="sans-serif" font-weight="600" font-size="19">GitHub ↗</text>
 </svg>

@@ -1,116 +1,45 @@
-# lopata · bio — персональная страница на GitHub Pages
+# lopata / bio
 
-Тёмная био-страница в стиле guns.lol: аватар, ник с глитч-эффектом,
-описание, карточка присутствия, ссылки и музыкальный плеер внизу.
-Хостинг — бесплатный GitHub Pages, домен вида `ваш-логин.github.io`.
+Персональный сайт на GitHub Pages: софт на Rust для пиратской версии 266, devblog, языки и ссылки.
 
-## Изменить данные
+**Сайт:** https://dampuser.github.io/lopata_bio.github.io/  
+**Репозиторий:** https://github.com/dampuser/lopata_bio.github.io
 
-Всё содержимое — в одном файле **`data.js`** (объект `BIO` и `PAGE`).
-HTML/CSS трогать не нужно.
+## Что на сайте
 
-| Что | Поле в `data.js` |
+- Круглая аватарка и ник `lopata` с чёрно-белым непрерывным глитчем
+- Пиксельный шрифт `Press Start 2P` на заголовках, кнопках и подписях
+- Полоса фактов: направление, C++ 60%, C# 40%
+- Секции: о себе, языки с анимированными полосами, проекты, devblog, связь
+- Адаптивная вёрстка, мобильное меню, анимация появления при прокрутке
+
+## Файлы
+
+| Файл | Что лежит |
 |---|---|
-| Ник | `nickname` |
-| Описание под ником | `bio` |
-| Чипы (14 лет, Rust, devblog…) | `chips` |
-| Аватар | `avatar` → файл в `assets/` |
-| Верхняя плашка | `topline` |
-| Карточка Discord | `status` (имя, статус, лайки) |
-| Кнопки-ссылки | `links` |
-| Музыка (трек, громкость) | `music` |
-| Подвал | `footer` |
-| Заголовок вкладки / SEO | `PAGE` |
+| `index.html` | Разметка, тексты, ссылки |
+| `style.css` | Стили, палитра, глитч и анимации |
+| `script.js` | Мобильное меню и появление блоков при прокрутке |
+| `assets/avatar-profile.webp` | Аватар |
+| `assets/favicon.svg` | Иконка вкладки |
+| `assets/preview.svg` | Превью для соцсетей (`og:image`) |
 
-### Музыка
+## Что менять
 
-Сейчас играет `assets/duvet.mp3`. Чтобы поставить свой трек:
+Тексты и ссылки лежат прямо в `index.html`:
+- ник и глитч: `<h1 class="glitch" data-text="lopata">lopata</h1>` — меняете оба значения
+- аватар: `assets/avatar-profile.webp`
+- проценты языков: `style="--pct:60; --d:.06s"` и `style="--pct:40; --d:.14s"`, а также подписи рядом
+- ссылки: `https://discord.gg/HJRdHMHr5M` и `https://github.com/dampuser`
 
-1. Положите `.mp3` в папку `assets/`.
-2. В `data.js` в блоке `music.tracks` укажите путь и название:
+## Публикация
 
-```js
-music: {
-  volume: 0.6,
-  tracks: [
-    { title: 'Название трека', artist: '', src: 'assets/my-track.mp3' }
-  ]
-}
-```
+Скопируйте содержимое папки в корень репозитория `dampuser/lopata_bio.github.io` (ветка `main`).  
+GitHub Pages уже включён: **Settings → Pages → Deploy from a branch → main / (root)**.
 
-Можно добавить несколько треков — кнопка «следующий» будет переключать их
-по кругу. Браузеры не запускают звук автоматически: пользователь нажимает
-плей на плеере или кнопку звука слева сверху. Кнопка звука сверху только
-включает/выключает громкость.
-
-### Свои картинки
-
-1. Положите файл в `assets/` (например `assets/me.png`).
-2. В `data.js`: `avatar: 'assets/me.png'`.
-3. То же для аватара в карточке — `status.avatar`.
-
-### Свои ссылки
-
-В массиве `links` добавьте или измените записи:
-
-```js
-{ label: 'Telegram', href: 'https://t.me/твой_ник', icon: 'discord', tone: 'violet' }
-```
-
-Доступные иконки: `discord`, `github`. Для новой иконки добавьте её SVG
-в объект `ICONS` в начале `script.js`.
-
----
-
-## Как получить домен `ваш-логин.github.io`
-
-### 1. Регистрация
-
-<https://github.com/signup> — придумайте логин, он станет доменом
-(например `lopata` → `https://lopata.github.io`).
-
-### 2. Репозиторий
-
-<https://github.com/new> → имя **`ВАШ_ЛОГИН.github.io`** → **Public** →
-без README/.gitignore → **Create repository**.
-
-### 3. Загрузка файлов
-
-В репозитории: **Add file → Upload files** → перетащите всё содержимое
-папки `bio-site` (`index.html`, `style.css`, `script.js`, `data.js`,
-`README.md`, `.nojekyll` и папку `assets/`) → **Commit changes**.
-
-Или через Git:
-
-```bash
-cd bio-site
-git init
-git add .
-git commit -m "bio"
-git branch -M main
-git remote add origin https://github.com/ВАШ_ЛОГИН/ВАШ_ЛОГИН.github.io.git
-git push -u origin main
-```
-
-### 4. Включить Pages
-
-**Settings → Pages** → Source: `Deploy from a branch` →
-Branch: `main`, папка `/ (root)` → **Save**.
-
-Через 1–3 минуты откройте `https://ВАШ_ЛОГИН.github.io`.
-
----
+Через 1–3 минуты изменения появятся на https://dampuser.github.io/lopata_bio.github.io/.
 
 ## Заметки
 
-- Счётчик просмотров и лайк хранятся в `localStorage` браузера —
-  это локальная статистика, а не общая по всему сайту.
-- Шрифты (`Press Start 2P`, `JetBrains Mono`) грузятся с Google Fonts,
-  поэтому для точного вида нужен интернет. Без него будет системный моноширинный.
-- Пасхалка: глитч-эффект на нике срабатывает периодически.
-- Если открывается 404: проверьте, что репозиторий называется
-  **`логин.github.io`**, он **Public**, выбран `main / (root)`,
-  а `index.html` лежит в корне репозитория.
-
-Когда получите GitHub-логин — сообщите, подставлю его в `PAGE.ogUrl`,
-ссылку `GitHub` и картинку превью.
+- Шрифты грузятся с Google Fonts; без интернета будет системный моноширинный, глитч и анимации продолжат работать.
+- Уважается `prefers-reduced-motion`: при включённом режиме уменьшения движения глитч и анимации отключаются.
